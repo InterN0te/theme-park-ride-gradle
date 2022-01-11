@@ -13,7 +13,7 @@ import javax.validation.Valid;
 
 @RestController
 public class ThemeParkRideController {
-	private final ThemeParkRideRepository themeParkRideRepository;
+	private transient ThemeParkRideRepository themeParkRideRepository;
 
 	public ThemeParkRideController(ThemeParkRideRepository themeParkRideRepository) {
 		this.themeParkRideRepository = themeParkRideRepository;

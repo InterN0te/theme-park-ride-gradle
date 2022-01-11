@@ -14,7 +14,7 @@ build:
     paths:
       - ./build/libs/
 
-smoke test:
+.smoke test:
   stage: test
   image: openjdk:12-alpine
   before_script:
@@ -24,7 +24,7 @@ smoke test:
     - sleep 30
     - curl http://localhost:8080/actuator/health | grep "UP"
 
-unit test:
+.unit test:
   stage: test
   image: openjdk:12-alpine
   before_script:  
