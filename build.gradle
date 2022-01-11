@@ -37,6 +37,6 @@ test {
 
 pmd {
 	sourceSets = [] // this disables pmd from the build & check tasks
-	//ruleSetFiles = files("pmd-ruleset.xml")
+	ruleSetFiles = files("pmd-ruleset.xml")
 	ruleSets = ["category/java/errorprone.xml", "category/java/bestpractices.xml"]
 }

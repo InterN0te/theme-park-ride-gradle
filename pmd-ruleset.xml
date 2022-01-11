@@ -11,7 +11,7 @@
 
     <rule ref="category/java/errorprone.xml/BeanMembersShouldSerialize" >
         <properties>
-            <property name="ignoredAnnotations" value="Autowired|GetMapping|Mock|InjectMocks" />
+            <property name="ignoredAnnotations" value="Autowired|GetMapping|PostMapping|Mock|InjectMocks" />
             <property name="prefix" value="" />
         </properties>
     </rule>
