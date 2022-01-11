@@ -5,6 +5,8 @@ stages:
 build:
   stage: build
   image: openjdk:12-alpine
+  before_script:  
+    - chmod +x ./gradlew
   script:
     - ./gradlew build
   artifacts:
