@@ -34,3 +34,9 @@ dependencies {
 test {
 	useJUnitPlatform()
 }
+
+pmd {
+	sourceSets = [] // this disables pmd from the build & check tasks
+	ruleSetFiles = files("pmd-ruleset.xml")
+	ruleSets = []
+}
