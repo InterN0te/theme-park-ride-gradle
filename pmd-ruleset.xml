@@ -9,14 +9,13 @@
         My custom rules
     </description>
 
-<!--
     <rule ref="category/java/errorprone.xml/BeanMembersShouldSerialize" >
         <properties>
             <property name="ignoredAnnotations" value="Autowired|GetMapping|Mock|InjectMocks" />
             <property name="prefix" value="" />
         </properties>
     </rule>
--->
+
     <rule ref="category/java/bestpractices.xml/UnusedLocalVariable" />
 
 </ruleset>
