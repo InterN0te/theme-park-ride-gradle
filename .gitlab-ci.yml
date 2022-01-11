@@ -39,7 +39,7 @@ build:
     reports:
       junit: build/test-results/tests/*.xml
 
-PMDTest:
+.PMDTest:
   stage: quality
   image: openjdk:12-alpine
   before_script:  
