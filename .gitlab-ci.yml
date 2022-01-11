@@ -49,5 +49,5 @@ PMDTest:
     when: always
     paths:
       - build/reports/pmd
-  allow_failure: true
+  allow_failure: false
 
