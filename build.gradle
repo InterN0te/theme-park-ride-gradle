@@ -6,7 +6,7 @@ plugins {
 }
 
 group = 'com.exemple'
-version = '0.0.1-SNAPSHOT'
+version = ''
 sourceCompatibility = '1.8'
 
 configurations {
@@ -17,6 +17,10 @@ configurations {
 
 repositories {
 	mavenCentral()
+}
+
+jar {
+	enabled = false
 }
 
 dependencies {
