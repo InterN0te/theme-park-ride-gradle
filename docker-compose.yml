@@ -1,9 +1,8 @@
 version: '2'
 
 services:
-  customer-services:
+  customers-service:
     image: registry.gitlab.com/jhiberne/theme-park-ride-gradle:latest
-      container_name: theme-park-ride-gradle
       mem_limit: 512M
       ports:
         - 8080:8080
