@@ -39,7 +39,7 @@ build:
     reports:
       junit: build/test-results/tests/*.xml
 
-PMDTest:
+.PMDTest:
   stage: quality
   image: openjdk:12-alpine
   before_script:  
@@ -50,9 +50,9 @@ PMDTest:
     when: always
     paths:
       - build/reports/pmd
-  allow_failure: false
+  allow_failure: true
 
-.release:
+release:
   stage: package
   image: docker:dind
   services:
