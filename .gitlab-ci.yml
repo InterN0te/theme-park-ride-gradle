@@ -5,7 +5,7 @@ stages:
     - package
     - deploy review
 
-build:
+.build:
   stage: build
   image: openjdk:12-alpine
   before_script:  
