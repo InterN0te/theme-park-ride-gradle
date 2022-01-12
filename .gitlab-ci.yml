@@ -5,7 +5,7 @@ stages:
     - package
     - deploy review
 
-.build:
+build:
   stage: build
   image: openjdk:12-alpine
   before_script:  
@@ -53,7 +53,7 @@ stages:
       - build/reports/pmd
   allow_failure: true
 
-.release:
+release:
   stage: package
   image: docker:dind
   services:
