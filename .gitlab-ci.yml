@@ -78,4 +78,4 @@ review:
     - docker-compose up -d
   environment:
     name: review
-    url: http://$PLAYWD-8080.direct.labs.play-with-docker.com/ride
+    url: http://$PLAYWD-8080.direct.labs.play-with-docker.com/ride/
