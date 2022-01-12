@@ -1,0 +1,9 @@
+version: "1"
+
+services:
+  theme-park-ride:
+    image: registry.gitlab.com/jhiberne/theme-park-ride:latest
+      container_name: theme-park-ride
+      mem_limit: 512M
+      ports:
+        - 8080:8080
