@@ -33,7 +33,7 @@ build:
   script:
     - java -jar ./build/libs/theme-park-ride-gradle.jar &
     - sleep 30
-    - curl http://localhost:8080/actuator/health | grep "UP"
+    - curl http://localhost:5000/actuator/health | grep "UP"
 
 .unit test:
   stage: test
@@ -87,7 +87,7 @@ build:
   - docker-compose up -d
   environment:
     name: review
-    url: http://$PLAYWD-8080.direct.labs.play-with-docker.com/ride/
+    url: http://$PLAYWD-5000.direct.labs.play-with-docker.com/ride/
 
 staging:
   stage: deploy staging
