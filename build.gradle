@@ -20,7 +20,7 @@ repositories {
 }
 
 jar {
-	enabled = false
+	enabled = false // disable production of <nom_application>-plain.jar
 }
 
 dependencies {

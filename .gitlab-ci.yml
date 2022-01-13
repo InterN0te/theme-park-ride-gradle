@@ -62,7 +62,7 @@ build:
       - build/reports/pmd
   allow_failure: true
 
-.release:
+release:
   stage: package
   image: docker:dind
   services:
@@ -72,7 +72,7 @@ build:
     - docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
     - docker push $CI_REGISTRY_IMAGE
 
-.review:
+review:
   stage: deploy review
   image: docker:dind
   services:
