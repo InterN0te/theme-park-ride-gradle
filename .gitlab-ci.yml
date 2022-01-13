@@ -1,9 +1,15 @@
+variables:
+  ARTIFACT_NAME: theme-park-ride-v$CI_PIPELINE_IID.jar
+  APP_NAME: theme-park-ride
+
 stages:
     - build
     - test
     - quality
     - package
     - deploy review
+    - deploy staging
+    - deploy production
 
 build:
   stage: build
@@ -16,7 +22,7 @@ build:
     paths:
       - ./build/libs/
 
-.smoke test:
+.smoke test:
   stage: test
   image: openjdk:12-alpine
   before_script:
@@ -79,3 +85,25 @@ review:
   environment:
     name: review
     url: http://$PLAYWD-8080.direct.labs.play-with-docker.com/ride/
+
+staging:
+  stage: deploy staging
+  image:
+    name: banst/awscli
+    entrypoint: [""]
+  script:
+    - aws configure set region us-east-1
+    - aws s3 cp ./build/libs/$ARTIFACT_NAME s3://$S3_BUCKET/$ARTIFACT_NAME
+    - aws elasticbeanstalk create-application-version --application-name $APP_NAME --version-label $CI_PIPELINE_IID --source-bundle S3Bucket=$S3_BUCKET,S3Key=$ARTIFACT_NAME
+    - aws elasticbeanstalk update-environment --application-name $APP_NAME --environment-name "tpr-staging-jennifer" --version-label=$CI_PIPELINE_IID
+  when: manual
+
+production:
+  stage: deploy production
+  image:
+    name: banst/awscli
+    entrypoint: [""]
+  script:
+    - aws configure set region us-east-1
+    - aws elasticbeanstalk create-application-version --application-name $APP_NAME --version-label $CI_PIPELINE_IID --source-bundle S3Bucket=$S3_BUCKET,S3Key=$ARTIFACT_NAME
+    - aws elasticbeanstalk update-environment --application-name $APP_NAME --environment-name "tpr-production-jennifer" --version-label=$CI_PIPELINE_IID
