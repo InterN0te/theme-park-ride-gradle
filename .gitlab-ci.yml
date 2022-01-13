@@ -24,6 +24,9 @@ build:
   artifacts:
     paths:
       - ./build/libs/
+  only:
+    - master
+    - merge_requests
 
 smoke test:
   stage: test
@@ -34,6 +37,9 @@ smoke test:
     - java -jar ./build/libs/theme-park-ride-gradle.jar &
     - sleep 30
     - curl http://localhost:5000/actuator/health | grep "UP"
+  only:
+    - master
+    - merge_requests
 
 unit test:
   stage: test
@@ -48,6 +54,9 @@ unit test:
       - build/reports/tests
     reports:
       junit: build/test-results/tests/*.xml
+  only:
+    - master
+    - merge_requests
 
 PMDTest:
   stage: quality
@@ -61,6 +70,9 @@ PMDTest:
     paths:
       - build/reports/pmd
   allow_failure: true
+  only:
+    - master
+    - merge_requests
 
 release:
   stage: package
@@ -71,6 +83,9 @@ release:
     - docker build -t $CI_REGISTRY_IMAGE .
     - docker login -u gitlab-ci-token -p $CI_JOB_TOKEN $CI_REGISTRY
     - docker push $CI_REGISTRY_IMAGE
+  only:
+    - master
+    - merge_requests
 
 review:
   stage: deploy review
@@ -88,6 +103,9 @@ review:
   environment:
     name: review
     url: http://$PLAYWD-5000.direct.labs.play-with-docker.com/ride/
+  only:
+    - master
+    - merge_requests
 
 staging:
   stage: deploy staging
@@ -108,6 +126,8 @@ staging:
   environment:
     name: staging
     url: http://$CNAME/ride
+  only:
+    - master
 
 production:
   stage: deploy production
@@ -119,7 +139,6 @@ production:
     - apk --no-cache add jq
   script:
     - aws configure set region us-east-1
-#    - aws elasticbeanstalk create-application-version --application-name $APP_NAME --version-label $CI_PIPELINE_IID --source-bundle S3Bucket=$S3_BUCKET,S3Key=$ARTIFACT_NAME
     - CNAME=$(aws elasticbeanstalk update-environment --application-name $APP_NAME --environment-name "tpr-production-jennifer" --version-label=$CI_PIPELINE_IID | jq '.CNAME' --raw-output)
     - sleep 45
     - curl http://$CNAME/actuator/health | grep "UP"
@@ -128,3 +147,5 @@ production:
   environment:
     name: production
     url: http://$CNAME/ride
+  only:
+    - master
