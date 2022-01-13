@@ -105,8 +105,6 @@ staging:
     - sleep 45
     - curl http://$CNAME/actuator/health | grep "UP"
 #    - curl http://$CNAME/actuator/info | grep $CI_PIPELINE_IID
-  when: manual
-  allow_failure: false
   environment:
     name: staging
     url: http://$CNAME/ride
@@ -119,8 +117,11 @@ production:
   script:
     - aws configure set region us-east-1
     - aws elasticbeanstalk create-application-version --application-name $APP_NAME --version-label $CI_PIPELINE_IID --source-bundle S3Bucket=$S3_BUCKET,S3Key=$ARTIFACT_NAME
-    - aws elasticbeanstalk update-environment --application-name $APP_NAME --environment-name "tpr-production-jennifer" --version-label=$CI_PIPELINE_IID
-  when: on_success
+    - CNAME=$(aws elasticbeanstalk update-environment --application-name $APP_NAME --environment-name "tpr-production-jennifer" --version-label=$CI_PIPELINE_IID | jq '.CNAME' --raw-output)
+    - sleep 45
+    - curl http://$CNAME/actuator/health | grep "UP"
+#    - curl http://$CNAME/actuator/info | grep $CI_PIPELINE_IID
+  when: manual
   environment:
     name: production
     url: http://$CNAME/ride
