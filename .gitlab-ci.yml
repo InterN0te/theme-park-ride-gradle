@@ -62,7 +62,7 @@ build:
       - build/reports/pmd
   allow_failure: true
 
-release:
+.release:
   stage: package
   image: docker:dind
   services:
