@@ -1,6 +1,6 @@
 variables:
   ARTIFACT_NAME: theme-park-ride-v$CI_PIPELINE_IID.jar
-  APP_NAME: theme-park-ride
+  APP_NAME: theme-park-ride-jennifer
 
 stages:
     - build
