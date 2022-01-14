@@ -10,6 +10,7 @@ stages:
     - deploy review
     - deploy staging
     - deploy production
+    - post production
 
 build:
   stage: build
@@ -144,8 +145,34 @@ production:
     - curl http://$CNAME/actuator/health | grep "UP"
     - curl http://$CNAME/actuator/info | grep $CI_PIPELINE_IID
   when: manual
+#  artifacts:
+#    reports:
+#      dotenv: deploy.env
   environment:
     name: production
-    url: http://$CNAME/ride
+    url: http://$DYNAMIC_ENVIRONMENT_URL/ride
+#    on_stop: stop_prod
   only:
     - master
+
+.stop_prod:
+  script:
+    - ./teardown-environment
+  when: manual
+  environment:
+    name: review/$CI_COMMIT_REF_SLUG
+    action: stop
+
+api_testing:
+  stage: post production
+  image:
+    name: postman/newman_alpine33
+    entrypoint: [""]
+  script:
+    - newman --version
+    - npm install -g newman-reporter-htmlextra
+    - newman run "postman-collection.json" --reporters cli,htmlextra --reporter-htmlextra-export "newman/report.html" 
+  artifacts:
+    when: on_success
+    paths:
+      - newman/
