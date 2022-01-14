@@ -2,6 +2,14 @@ variables:
   ARTIFACT_NAME: theme-park-ride-v$CI_PIPELINE_IID.jar
   APP_NAME: theme-park-ride-jennifer
 
+before_script:
+  - export GRADLE_USER_HOME=`pwd` /.gradle
+
+cache:
+  paths:
+    - ./gradle/wrapper
+    - ./gradle/caches
+
 stages:
     - build
     - test
@@ -12,7 +20,6 @@ stages:
     - deploy production
     - post production
     - publishing
-
 
 build:
   stage: build
