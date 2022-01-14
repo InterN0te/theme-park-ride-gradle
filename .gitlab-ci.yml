@@ -11,6 +11,8 @@ stages:
     - deploy staging
     - deploy production
     - post production
+    - publishing
+
 
 build:
   stage: build
@@ -145,6 +147,7 @@ production:
     - curl http://$CNAME/actuator/health | grep "UP"
     - curl http://$CNAME/actuator/info | grep $CI_PIPELINE_IID
   when: manual
+  allow_failure: false
 #  artifacts:
 #    reports:
 #      dotenv: deploy.env
@@ -176,3 +179,12 @@ api_testing:
     when: on_success
     paths:
       - newman/
+
+pages:
+  stage: publishing
+  script:
+    - mkdir public
+    - mv newman/report.html public/index.html
+  artifacts:
+    paths:
+      - public
