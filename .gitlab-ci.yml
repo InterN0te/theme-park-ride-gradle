@@ -93,7 +93,7 @@ review:
   services:
   - docker:dind
   variables:
-    PLAYWD: ip172-18-0-11-c7g2t5lmrepg00a13n5g
+    PLAYWD: ip172-18-0-8-c7gim6tmrepg00dkn8u0
   script:
   - apk add --no-cache --quiet py-pip
   - pip install --quiet docker-compose~=1.23.0
