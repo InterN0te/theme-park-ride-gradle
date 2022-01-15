@@ -3,12 +3,12 @@ variables:
   APP_NAME: theme-park-ride-jennifer
 
 before_script:
-  - export GRADLE_USER_HOME=`pwd` /.gradle
+  - export GRADLE_USER_HOME=`pwd`/.gradle
 
 cache:
   paths:
-    - ./gradle/wrapper
-    - ./gradle/caches
+    - .gradle/wrapper
+    - .gradle/caches
 
 stages:
     - build
