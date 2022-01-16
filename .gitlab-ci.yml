@@ -63,7 +63,7 @@ unit test:
     paths:
       - build/reports/tests
     reports:
-      junit: build/reports/tests/*.html
+      junit: build/reports/tests/*.xml
   only:
     - master
     - merge_requests
