@@ -117,7 +117,7 @@ build:
     - master
     - merge_requests
 
-.staging:
+staging:
   stage: deploy staging
   image:
     name: banst/awscli
@@ -133,13 +133,17 @@ build:
     - sleep 45
     - curl http://$CNAME/actuator/health | grep "UP"
     - curl http://$CNAME/actuator/info | grep $CI_PIPELINE_IID
+    - echo "DYNAMIC_ENVIRONMENT_URL=$CNAME" > deploy.env
+  artifacts:
+    reports:
+      dotenv: deploy.env
   environment:
-    name: staging
-    url: http://$CNAME/ride
+    name: production
+    url: http://$DYNAMIC_ENVIRONMENT_URL/ride
   only:
     - master
 
-production:
+.production:
   stage: deploy production
   image:
     name: banst/awscli
@@ -153,13 +157,9 @@ production:
     - sleep 45
     - curl http://$CNAME/actuator/health | grep "UP"
     - curl http://$CNAME/actuator/info | grep $CI_PIPELINE_IID
-    - echo "DYNAMIC_ENVIRONMENT_URL=$CNAME" > deploy.env
-  artifacts:
-    reports:
-      dotenv: deploy.env
   environment:
-    name: production
-    url: http://$DYNAMIC_ENVIRONMENT_URL/ride
+    name: staging
+    url: http://$CNAME/ride
   when: manual
   allow_failure: false
   only:
