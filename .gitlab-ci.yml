@@ -11,15 +11,15 @@ cache:
     - .gradle/caches
 
 stages:
-    - build
-    - test
-    - quality
-    - package
-    - deploy review
-    - deploy staging
-    - deploy production
-    - post production
-    - publishing
+  - build
+  - test
+  - quality
+  - package
+  - deploy review
+  - deploy staging
+  - deploy production
+  - post production
+  - publishing
 
 build:
   stage: build
@@ -160,7 +160,6 @@ production:
   environment:
     name: production
     url: http://$DYNAMIC_ENVIRONMENT_URL/ride
-    on_stop: stop_prod
   when: manual
   allow_failure: false
   only:
