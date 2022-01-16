@@ -7,8 +7,8 @@ before_script:
 
 cache:
   paths:
-    - .gradle/wrapper
-    - .gradle/caches
+    - gradle/wrapper
+    - gradle/caches
 
 stages:
   - build
@@ -63,7 +63,7 @@ unit test:
     paths:
       - build/reports/tests
     reports:
-      junit: build/test-results/tests/*.xml
+      junit: build/test-results/tests/**/TEST-*.xml
   only:
     - master
     - merge_requests
@@ -103,7 +103,7 @@ review:
   services:
   - docker:dind
   variables:
-    PLAYWD: ip172-18-0-10-c7hvadnnjsv000firhvg
+    PLAYWD: ip172-18-0-50-c7i3eodmrepg00c9j0u0
   script:
   - apk add --no-cache --quiet py-pip
   - pip install --quiet docker-compose~=1.23.0
