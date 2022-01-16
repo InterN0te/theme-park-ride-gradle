@@ -38,7 +38,7 @@ build:
     - master
     - merge_requests
 
-smoke test:
+.smoke test:
   stage: test
   image: openjdk:12-alpine
   before_script:
@@ -51,7 +51,7 @@ smoke test:
     - master
     - merge_requests
 
-unit test:
+.unit test:
   stage: test
   image: openjdk:12-alpine
   before_script:  
@@ -68,7 +68,7 @@ unit test:
     - master
     - merge_requests
 
-PMDTest:
+.PMDTest:
   stage: quality
   image: openjdk:12-alpine
   before_script:  
@@ -84,7 +84,7 @@ PMDTest:
     - master
     - merge_requests
 
-release:
+.release:
   stage: package
   image: docker:dind
   services:
@@ -97,7 +97,7 @@ release:
     - master
     - merge_requests
 
-review:
+.review:
   stage: deploy review
   image: docker:dind
   services:
@@ -117,7 +117,7 @@ review:
     - master
     - merge_requests
 
-staging:
+.staging:
   stage: deploy staging
   image:
     name: banst/awscli
@@ -153,15 +153,16 @@ production:
     - sleep 45
     - curl http://$CNAME/actuator/health | grep "UP"
     - curl http://$CNAME/actuator/info | grep $CI_PIPELINE_IID
-  when: manual
-  allow_failure: false
-#  artifacts:
-#    reports:
-#      dotenv: deploy.env
+    - echo "DYNAMIC_ENVIRONMENT_URL=$CNAME" > deploy.env
+  artifacts:
+    reports:
+      dotenv: deploy.env
   environment:
     name: production
     url: http://$DYNAMIC_ENVIRONMENT_URL/ride
-#    on_stop: stop_prod
+    on_stop: stop_prod
+  when: manual
+  allow_failure: false
   only:
     - master
 
@@ -173,7 +174,7 @@ production:
     name: review/$CI_COMMIT_REF_SLUG
     action: stop
 
-api_testing:
+.api_testing:
   stage: post production
   image:
     name: postman/newman_alpine33
@@ -187,7 +188,7 @@ api_testing:
     paths:
       - newman/
 
-pages:
+.pages:
   stage: publishing
   script:
     - mkdir public
