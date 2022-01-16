@@ -61,9 +61,9 @@ unit test:
   artifacts:
     when: always
     paths:
-      - build/reports/tests
+      - build/test-results/test
     reports:
-      junit: build/reports/tests/**/*.xml
+      junit: build/test-results/test/**/TEST-*.xml
   only:
     - master
     - merge_requests
