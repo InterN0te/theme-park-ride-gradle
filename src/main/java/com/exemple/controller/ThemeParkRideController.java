@@ -9,7 +9,7 @@ import org.springframework.web.server.ResponseStatusException;
 import com.exemple.model.ThemeParkRide;
 import com.exemple.repository.ThemeParkRideRepository;
 
-import javax.validation.Valid;
+import jakarta.validation.Valid;
 
 @RestController
 public class ThemeParkRideController {

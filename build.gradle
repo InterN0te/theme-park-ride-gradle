@@ -1,13 +1,17 @@
 plugins {
-	id 'org.springframework.boot' version '2.5.8'
-	id 'io.spring.dependency-management' version '1.0.11.RELEASE'
+	id 'org.springframework.boot' version '3.2.1'
+	id 'io.spring.dependency-management' version '1.1.4'
 	id 'java'
 	id 'pmd'
 }
 
 group = 'com.exemple'
 version = ''
-sourceCompatibility = '1.8'
+
+java {
+	sourceCompatibility = '21'
+	targetCompatibility = '21'
+}
 
 configurations {
 	compileOnly {
