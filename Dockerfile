@@ -1,7 +1,7 @@
 FROM eclipse-temurin:21-jre-alpine
 VOLUME /tmp
 ADD build/libs/*.jar theme-park-ride-gradle.jar
-EXPOSE 8080
+EXPOSE 5000
 ENTRYPOINT ["java", "-jar", "theme-park-ride-gradle.jar"]
 HEALTHCHECK --interval=5m --timeout=3s --retries=3 \
 CMD curl -f http://localhost:5000/ || exit 1
